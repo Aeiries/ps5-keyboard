@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Bluetooth HID keyboard. On Android 12+ the runtime permission is
+         BLUETOOTH_CONNECT, requested from the main screen before any
+         Bluetooth call. The legacy permissions cover Android 11 and below
+         (minSdk is 26, but the HID API itself needs API 28+ and the app
+         says so on older phones).
+         Discoverability is requested through the system dialog
+         (ACTION_REQUEST_DISCOVERABLE), so BLUETOOTH_ADVERTISE is not
+         needed. Deliberately NO REQUEST_INSTALL_PACKAGES: Play Protect
+         flags sideloaded apps that can install packages. -->
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+
+    <!-- The app is useless without Bluetooth; require it so it never
+         installs on a device that cannot act as a HID keyboard. -->
+    <uses-feature android:name="android.hardware.bluetooth" android:required="true" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.TypeLink"
+        tools:targetApi="35">
+
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+    </application>
+</manifest>

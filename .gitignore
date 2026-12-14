@@ -1,0 +1,14 @@
+# Build output
+.gradle/
+build/
+app/build/
+local.properties
+
+# Signing material must never be committed — the keystore lives in the
+# GitHub Actions artifact/secrets and in Dusty's private backup only.
+*.keystore
+release.keystore
+
+# IDE
+.idea/
+*.iml
